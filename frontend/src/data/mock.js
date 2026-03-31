@@ -350,3 +350,217 @@ export const savingFamily = {
     "Documente as especificações em um arquivo separado"
   ]
 };
+
+export const wallShortcuts = [
+  {
+    category: "Criação de Paredes",
+    shortcuts: [
+      { 
+        shortcut: "WA", 
+        bilingual: { pt: "Parede", en: "Wall" }
+      },
+      { 
+        shortcut: "WA + Espaço", 
+        bilingual: { pt: "Alternar tipo de parede", en: "Switch wall type" }
+      },
+      { 
+        shortcut: "Tab", 
+        bilingual: { pt: "Alternar linha de localização", en: "Switch location line" }
+      },
+      { 
+        shortcut: "Esc", 
+        bilingual: { pt: "Cancelar comando", en: "Cancel command" }
+      }
+    ]
+  },
+  {
+    category: "Modificação de Paredes",
+    shortcuts: [
+      { 
+        shortcut: "TR", 
+        bilingual: { pt: "Aparar/Estender", en: "Trim/Extend" }
+      },
+      { 
+        shortcut: "SL", 
+        bilingual: { pt: "Dividir Elemento", en: "Split Element" }
+      },
+      { 
+        shortcut: "AL", 
+        bilingual: { pt: "Alinhar", en: "Align" }
+      },
+      { 
+        shortcut: "MV", 
+        bilingual: { pt: "Mover", en: "Move" }
+      },
+      { 
+        shortcut: "CO", 
+        bilingual: { pt: "Copiar", en: "Copy" }
+      },
+      { 
+        shortcut: "MI", 
+        bilingual: { pt: "Espelhar", en: "Mirror" }
+      },
+      { 
+        shortcut: "RO", 
+        bilingual: { pt: "Rotacionar", en: "Rotate" }
+      },
+      { 
+        shortcut: "AR", 
+        bilingual: { pt: "Matriz", en: "Array" }
+      }
+    ]
+  },
+  {
+    category: "Propriedades e Edição",
+    shortcuts: [
+      { 
+        shortcut: "Alt + E", 
+        bilingual: { pt: "Editar Tipo", en: "Edit Type" }
+      },
+      { 
+        shortcut: "PP", 
+        bilingual: { pt: "Propriedades", en: "Properties" }
+      },
+      { 
+        shortcut: "EP", 
+        bilingual: { pt: "Editar Perfil", en: "Edit Profile" }
+      },
+      { 
+        shortcut: "EJ", 
+        bilingual: { pt: "Editar Junção", en: "Edit Join" }
+      }
+    ]
+  },
+  {
+    category: "Visualização",
+    shortcuts: [
+      { 
+        shortcut: "VG / VV", 
+        bilingual: { pt: "Visibilidade/Gráficos", en: "Visibility/Graphics" }
+      },
+      { 
+        shortcut: "TL", 
+        bilingual: { pt: "Linhas Finas", en: "Thin Lines" }
+      },
+      { 
+        shortcut: "HH", 
+        bilingual: { pt: "Ocultar Elemento", en: "Hide Element" }
+      },
+      { 
+        shortcut: "HR", 
+        bilingual: { pt: "Revelar Elementos Ocultos", en: "Reveal Hidden Elements" }
+      },
+      { 
+        shortcut: "WF", 
+        bilingual: { pt: "Aramado", en: "Wireframe" }
+      },
+      { 
+        shortcut: "HL", 
+        bilingual: { pt: "Linha Oculta", en: "Hidden Line" }
+      },
+      { 
+        shortcut: "SD", 
+        bilingual: { pt: "Sombreado", en: "Shaded" }
+      }
+    ]
+  },
+  {
+    category: "Navegação",
+    shortcuts: [
+      { 
+        shortcut: "ZE / ZA", 
+        bilingual: { pt: "Zoom Extender", en: "Zoom Extents" }
+      },
+      { 
+        shortcut: "ZR", 
+        bilingual: { pt: "Zoom Janela", en: "Zoom Window" }
+      },
+      { 
+        shortcut: "ZF", 
+        bilingual: { pt: "Zoom Tudo", en: "Zoom All" }
+      },
+      { 
+        shortcut: "Shift + Roda", 
+        bilingual: { pt: "Pan / Órbita", en: "Pan / Orbit" }
+      }
+    ]
+  },
+  {
+    category: "Vistas",
+    shortcuts: [
+      { 
+        shortcut: "F3 / VP", 
+        bilingual: { pt: "Vista de Planta", en: "Floor Plan View" }
+      },
+      { 
+        shortcut: "F5 / EL", 
+        bilingual: { pt: "Vista de Elevação", en: "Elevation View" }
+      },
+      { 
+        shortcut: "F6 / SC", 
+        bilingual: { pt: "Vista de Corte", en: "Section View" }
+      },
+      { 
+        shortcut: "F7 / 3D", 
+        bilingual: { pt: "Vista 3D", en: "3D View" }
+      }
+    ]
+  },
+  {
+    category: "Medição e Dimensionamento",
+    shortcuts: [
+      { 
+        shortcut: "DI", 
+        bilingual: { pt: "Cota/Dimensão", en: "Dimension" }
+      },
+      { 
+        shortcut: "ME", 
+        bilingual: { pt: "Medir", en: "Measure" }
+      }
+    ]
+  },
+  {
+    category: "Seleção",
+    shortcuts: [
+      { 
+        shortcut: "Ctrl + A", 
+        bilingual: { pt: "Selecionar Tudo", en: "Select All" }
+      },
+      { 
+        shortcut: "Shift + Clique", 
+        bilingual: { pt: "Adicionar à Seleção", en: "Add to Selection" }
+      },
+      { 
+        shortcut: "Ctrl + Clique", 
+        bilingual: { pt: "Remover da Seleção", en: "Remove from Selection" }
+      }
+    ]
+  }
+];
+
+export const attachDetachCommands = [
+  {
+    command: "Attach Top/Base",
+    pt: "Ancorar Topo/Base",
+    en: "Attach Top/Base",
+    description: "Ancora o topo ou base da parede a um elemento (telhado, piso, etc.)",
+    steps: [
+      "Selecione a parede",
+      "Modify | Walls > Attach Top/Base",
+      "Clique no elemento de destino",
+      "Parede se ajusta automaticamente"
+    ]
+  },
+  {
+    command: "Detach Top/Base",
+    pt: "Desancorar Topo/Base",
+    en: "Detach Top/Base",
+    description: "Remove a ancoragem, retornando a parede ao estado original",
+    steps: [
+      "Selecione a parede ancorada",
+      "Modify | Walls > Detach Top/Base",
+      "Parede volta ao constraint original",
+      "Ajuste manualmente se necessário"
+    ]
+  }
+];

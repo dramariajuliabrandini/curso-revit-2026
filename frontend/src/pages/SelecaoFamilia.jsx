@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Keyboard } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { stepByStepGuides } from '../data/mock';
+import ImageUploader from '../components/ImageUploader';
+import { ShortcutBadge } from '../components/ShortcutCard';
 
 const SelecaoFamilia = () => {
   const guide = stepByStepGuides[0];
@@ -16,11 +18,15 @@ const SelecaoFamilia = () => {
             <span className="text-sm font-semibold text-white">Módulo 02</span>
           </div>
           <h1 className="text-5xl font-bold text-slate-800 mb-6">
-            Seleção de Família
+            Seleção de Família / Family Selection
           </h1>
           <p className="text-xl text-slate-600 leading-relaxed">
             Aprenda a selecionar e configurar famílias de parede na aba Architecture do Revit 2026.
           </p>
+          <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-revit-blue/10 rounded-lg">
+            <Keyboard className="w-5 h-5 text-revit-blue" />
+            <span className="text-sm font-semibold text-revit-blue">Atalho: WA + Enter</span>
+          </div>
         </div>
 
         {/* Step by Step Guide */}
@@ -42,12 +48,17 @@ const SelecaoFamilia = () => {
                     <p className="text-slate-600 leading-relaxed text-lg">
                       {step.description}
                     </p>
+                    <div className="mt-4 p-3 bg-amber-50 rounded-lg border-l-4 border-revit-orange">
+                      <p className="text-sm text-slate-700">
+                        💡 <strong>Dica:</strong> Passe o mouse sobre a imagem para substituir pelo seu print real do Revit!
+                      </p>
+                    </div>
                   </div>
                   <div className="relative h-64 md:h-auto">
-                    <img
-                      src={step.image}
-                      alt={step.title}
-                      className="absolute inset-0 w-full h-full object-cover"
+                    <ImageUploader
+                      currentImage={step.image}
+                      label={step.title}
+                      id={`step-${step.number}`}
                     />
                   </div>
                 </div>
@@ -101,7 +112,7 @@ const SelecaoFamilia = () => {
         <Card className="mb-12 border-0 shadow-lg bg-gradient-to-br from-revit-blue to-revit-blue-dark text-white">
           <CardContent className="p-8">
             <h2 className="text-3xl font-bold mb-6">
-              Properties Panel - Painel de Propriedades
+              Properties Panel / Painel de Propriedades
             </h2>
             <p className="mb-6 leading-relaxed">
               Após selecionar a ferramenta Wall, o painel Properties exibe todas as 
@@ -139,6 +150,36 @@ const SelecaoFamilia = () => {
                   <li>✓ Pressione ESC para cancelar o comando</li>
                 </ul>
               </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Shortcuts Section */}
+        <Card className="mb-12 border-0 shadow-lg">
+          <CardContent className="p-8">
+            <div className="flex items-center gap-3 mb-6">
+              <Keyboard className="w-8 h-8 text-revit-blue" />
+              <h2 className="text-3xl font-bold text-slate-800">
+                Atalhos Úteis / Useful Shortcuts
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              <ShortcutBadge 
+                shortcut="WA" 
+                bilingual={{ pt: "Criar Parede", en: "Create Wall" }}
+              />
+              <ShortcutBadge 
+                shortcut="PP" 
+                bilingual={{ pt: "Propriedades", en: "Properties" }}
+              />
+              <ShortcutBadge 
+                shortcut="Tab" 
+                bilingual={{ pt: "Alternar Location Line", en: "Switch Location Line" }}
+              />
+              <ShortcutBadge 
+                shortcut="Esc" 
+                bilingual={{ pt: "Cancelar Comando", en: "Cancel Command" }}
+              />
             </div>
           </CardContent>
         </Card>

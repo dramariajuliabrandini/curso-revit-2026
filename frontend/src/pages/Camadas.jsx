@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Keyboard } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { wallLayers, stepByStepGuides } from '../data/mock';
+import ImageUploader from '../components/ImageUploader';
+import { ShortcutBadge } from '../components/ShortcutCard';
 
 const Camadas = () => {
   const guide = stepByStepGuides[1];
@@ -16,7 +18,7 @@ const Camadas = () => {
             <span className="text-sm font-semibold text-white">Módulo 04</span>
           </div>
           <h1 className="text-5xl font-bold text-slate-800 mb-6">
-            Camadas da Parede
+            Camadas da Parede / Wall Layers
           </h1>
           <p className="text-xl text-slate-600 leading-relaxed">
             Entenda a estrutura completa das camadas: chapisco, reboco, pintura e revestimentos.
@@ -71,16 +73,18 @@ const Camadas = () => {
         {/* Step by Step Guide for Editing Layers */}
         <div className="mb-12">
           <h2 className="text-3xl font-bold text-slate-800 mb-8">
-            {guide.title}
+            {guide.title} / How to Edit Wall Layers
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             {guide.steps.map((step) => (
               <Card key={step.number} className="border-0 shadow-lg overflow-hidden">
-                <img
-                  src={step.image}
-                  alt={step.title}
-                  className="w-full h-48 object-cover"
-                />
+                <div className="h-48 relative">
+                  <ImageUploader
+                    currentImage={step.image}
+                    label={step.title}
+                    id={`layer-step-${step.number}`}
+                  />
+                </div>
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-revit-blue to-revit-blue-dark flex items-center justify-center">
@@ -95,6 +99,36 @@ const Camadas = () => {
           </div>
         </div>
 
+        {/* Shortcuts for Layers */}
+        <Card className="mb-12 border-0 shadow-lg">
+          <CardContent className="p-8">
+            <div className="flex items-center gap-3 mb-6">
+              <Keyboard className="w-8 h-8 text-revit-blue" />
+              <h2 className="text-3xl font-bold text-slate-800">
+                Atalhos para Edição / Editing Shortcuts
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              <ShortcutBadge 
+                shortcut="Alt + E" 
+                bilingual={{ pt: "Editar Tipo", en: "Edit Type" }}
+              />
+              <ShortcutBadge 
+                shortcut="PP" 
+                bilingual={{ pt: "Abrir Propriedades", en: "Open Properties" }}
+              />
+              <ShortcutBadge 
+                shortcut="Ctrl + Z" 
+                bilingual={{ pt: "Desfazer", en: "Undo" }}
+              />
+              <ShortcutBadge 
+                shortcut="Ctrl + Y" 
+                bilingual={{ pt: "Refazer", en: "Redo" }}
+              />
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Edit Structure Dialog */}
         <Card className="mb-12 border-0 shadow-lg">
           <CardContent className="p-8">
@@ -108,37 +142,37 @@ const Camadas = () => {
             
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-4">
-                <h3 className="text-xl font-bold text-slate-800">Campos Disponíveis</h3>
+                <h3 className="text-xl font-bold text-slate-800">Campos Disponíveis / Available Fields</h3>
                 <div className="space-y-3">
                   <div className="p-4 bg-slate-50 rounded-lg">
-                    <h4 className="font-bold text-slate-800 mb-1">Function</h4>
-                    <p className="text-sm text-slate-600">Estrutural, Acabamento, Isolamento térmico, Membrana, etc.</p>
+                    <h4 className="font-bold text-slate-800 mb-1">Function / Função</h4>
+                    <p className="text-sm text-slate-600">Estrutural, Acabamento, Isolamento térmico, Membrana</p>
                   </div>
                   <div className="p-4 bg-slate-50 rounded-lg">
-                    <h4 className="font-bold text-slate-800 mb-1">Material</h4>
-                    <p className="text-sm text-slate-600">Selecione o material da biblioteca ou crie novo</p>
+                    <h4 className="font-bold text-slate-800 mb-1">Material / Material</h4>
+                    <p className="text-sm text-slate-600">Selecione da biblioteca ou crie novo</p>
                   </div>
                   <div className="p-4 bg-slate-50 rounded-lg">
-                    <h4 className="font-bold text-slate-800 mb-1">Thickness</h4>
-                    <p className="text-sm text-slate-600">Espessura da camada em milímetros</p>
+                    <h4 className="font-bold text-slate-800 mb-1">Thickness / Espessura</h4>
+                    <p className="text-sm text-slate-600">Espessura em milímetros</p>
                   </div>
                 </div>
               </div>
               
               <div className="space-y-4">
-                <h3 className="text-xl font-bold text-slate-800">Operações</h3>
+                <h3 className="text-xl font-bold text-slate-800">Operações / Operations</h3>
                 <div className="space-y-3">
                   <div className="p-4 bg-gradient-to-r from-revit-blue to-revit-blue-dark text-white rounded-lg">
-                    <h4 className="font-bold mb-1">Insert</h4>
-                    <p className="text-sm">Adicionar nova camada acima da selecionada</p>
+                    <h4 className="font-bold mb-1">Insert / Inserir</h4>
+                    <p className="text-sm">Adicionar nova camada / Add new layer</p>
                   </div>
                   <div className="p-4 bg-gradient-to-r from-revit-blue to-revit-blue-dark text-white rounded-lg">
-                    <h4 className="font-bold mb-1">Delete</h4>
-                    <p className="text-sm">Remover a camada selecionada</p>
+                    <h4 className="font-bold mb-1">Delete / Excluir</h4>
+                    <p className="text-sm">Remover camada / Remove layer</p>
                   </div>
                   <div className="p-4 bg-gradient-to-r from-revit-blue to-revit-blue-dark text-white rounded-lg">
                     <h4 className="font-bold mb-1">Up / Down</h4>
-                    <p className="text-sm">Mover camada para cima ou para baixo</p>
+                    <p className="text-sm">Mover camada / Move layer</p>
                   </div>
                 </div>
               </div>

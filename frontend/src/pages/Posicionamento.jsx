@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowLeft, Crosshair, Grid3x3, Layers as LayersIcon } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Crosshair, Grid3x3, Layers as LayersIcon, Keyboard } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
+import ImageUploader from '../components/ImageUploader';
+import { ShortcutBadge } from '../components/ShortcutCard';
 
 const Posicionamento = () => {
   return (
@@ -13,7 +15,7 @@ const Posicionamento = () => {
             <span className="text-sm font-semibold text-white">Módulo 06</span>
           </div>
           <h1 className="text-5xl font-bold text-slate-800 mb-6">
-            Posicionamento de Paredes
+            Posicionamento de Paredes / Wall Positioning
           </h1>
           <p className="text-xl text-slate-600 leading-relaxed">
             Aprenda a posicionar paredes em eixos e configurar elevações com precisão.
@@ -21,12 +23,41 @@ const Posicionamento = () => {
         </div>
 
         {/* Hero Image */}
-        <Card className="mb-12 overflow-hidden border-0 shadow-xl">
-          <img
-            src="https://images.unsplash.com/photo-1742415106160-594d07f6cc23"
-            alt="Architectural Blueprint"
-            className="w-full h-80 object-cover"
+        <Card className="mb-12 overflow-hidden border-0 shadow-xl relative">
+          <ImageUploader
+            currentImage="https://images.unsplash.com/photo-1742415106160-594d07f6cc23"
+            label="Architectural Blueprint"
+            id="blueprint-image"
           />
+          <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-lg">
+            <p className="text-sm text-slate-700"><strong>Dica:</strong> Substitua por seu print real</p>
+          </div>
+        </Card>
+
+        {/* Shortcuts for Positioning */}
+        <Card className="mb-12 border-0 shadow-lg">
+          <CardContent className="p-6">
+            <div className="flex items-center gap-3 mb-4">
+              <Keyboard className="w-6 h-6 text-revit-blue" />
+              <h3 className="text-2xl font-bold text-slate-800">
+                Atalhos de Posicionamento / Positioning Shortcuts
+              </h3>
+            </div>
+            <div className="grid md:grid-cols-3 gap-3">
+              <ShortcutBadge 
+                shortcut="AL" 
+                bilingual={{ pt: "Alinhar", en: "Align" }}
+              />
+              <ShortcutBadge 
+                shortcut="MV" 
+                bilingual={{ pt: "Mover", en: "Move" }}
+              />
+              <ShortcutBadge 
+                shortcut="Tab" 
+                bilingual={{ pt: "Alternar Reference", en: "Switch Reference" }}
+              />
+            </div>
+          </CardContent>
         </Card>
 
         {/* Grid and Axes */}
@@ -37,7 +68,7 @@ const Posicionamento = () => {
                 <Grid3x3 className="w-6 h-6 text-white" />
               </div>
               <h2 className="text-3xl font-bold text-slate-800">
-                Trabalhando com Eixos e Grids
+                Trabalhando com Eixos e Grids / Working with Grids
               </h2>
             </div>
             
@@ -272,7 +303,7 @@ const Posicionamento = () => {
         <Card className="mb-12 border-0 shadow-lg">
           <CardContent className="p-8">
             <h2 className="text-3xl font-bold text-slate-800 mb-6">
-              Attach e Detach - Ancorar Paredes
+              Attach e Detach - Ancorar Paredes / Attach & Detach Walls
             </h2>
             <p className="text-slate-600 mb-6 leading-relaxed">
               Use os comandos Attach e Detach para conectar ou desconectar paredes de pisos, 
@@ -283,26 +314,28 @@ const Posicionamento = () => {
               <div className="p-6 bg-gradient-to-br from-revit-blue to-revit-blue-dark text-white rounded-xl">
                 <h3 className="text-xl font-bold mb-4">Attach Top/Base</h3>
                 <p className="mb-4 text-sm">
-                  Ancora o topo ou base da parede a um elemento (telhado, piso, etc.)
+                  <span className="font-semibold">PT:</span> Ancora o topo ou base da parede a um elemento<br/>
+                  <span className="font-semibold">EN:</span> Attaches wall top/base to an element
                 </p>
                 <ol className="space-y-2 text-sm">
-                  <li>1. Selecione a parede</li>
+                  <li>1. Selecione a parede / Select wall</li>
                   <li>2. Modify | Walls &gt; Attach Top/Base</li>
-                  <li>3. Clique no elemento de destino</li>
-                  <li>4. Parede se ajusta automaticamente</li>
+                  <li>3. Clique no elemento / Click target element</li>
+                  <li>4. Parede se ajusta / Wall adjusts automatically</li>
                 </ol>
               </div>
 
               <div className="p-6 bg-gradient-to-br from-revit-orange to-orange-600 text-white rounded-xl">
                 <h3 className="text-xl font-bold mb-4">Detach Top/Base</h3>
                 <p className="mb-4 text-sm">
-                  Remove a ancoragem, retornando a parede ao estado original
+                  <span className="font-semibold">PT:</span> Remove a ancoragem da parede<br/>
+                  <span className="font-semibold">EN:</span> Removes wall attachment
                 </p>
                 <ol className="space-y-2 text-sm">
-                  <li>1. Selecione a parede ancorada</li>
+                  <li>1. Selecione a parede ancorada / Select attached wall</li>
                   <li>2. Modify | Walls &gt; Detach Top/Base</li>
-                  <li>3. Parede volta ao constraint original</li>
-                  <li>4. Ajuste manualmente se necessário</li>
+                  <li>3. Parede volta ao estado original / Wall returns to original state</li>
+                  <li>4. Ajuste se necessário / Adjust if needed</li>
                 </ol>
               </div>
             </div>

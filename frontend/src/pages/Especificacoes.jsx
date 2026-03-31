@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Download, Save, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, Download, Save, CheckCircle2, Keyboard } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
-import { wallLayers, savingFamily } from '../data/mock';
+import { wallLayers, savingFamily, wallShortcuts } from '../data/mock';
+import { ShortcutCard } from '../components/ShortcutCard';
+import ImageUploader from '../components/ImageUploader';
 
 const Especificacoes = () => {
   return (
@@ -224,6 +226,63 @@ const Especificacoes = () => {
                   <li>• Custo estimado (com campos custom)</li>
                 </ul>
               </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Course Conclusion */}
+        <Card id="shortcuts" className="mb-12 border-0 shadow-2xl overflow-hidden scroll-mt-20">
+          <div className="bg-gradient-to-r from-revit-blue to-revit-blue-dark text-white p-12 text-center">
+            <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center mx-auto mb-6">
+              <Keyboard className="w-12 h-12" />
+            </div>
+            <h2 className="text-4xl font-bold mb-4">
+              Tabela Completa de Atalhos do Revit
+            </h2>
+            <p className="text-xl text-slate-200 mb-2">
+              Ferramentas para Paredes - Português / English
+            </p>
+            <p className="text-sm text-slate-300">
+              Todos os atalhos organizados por categoria para máxima produtividade
+            </p>
+          </div>
+          <CardContent className="p-8 bg-slate-50">
+            <div className="grid md:grid-cols-2 gap-6">
+              {wallShortcuts.map((category, index) => (
+                <ShortcutCard
+                  key={index}
+                  title={category.category}
+                  shortcuts={category.shortcuts}
+                  icon={
+                    index === 0 ? "🏗️" :
+                    index === 1 ? "✏️" :
+                    index === 2 ? "⚙️" :
+                    index === 3 ? "👁️" :
+                    index === 4 ? "🧭" :
+                    index === 5 ? "📐" :
+                    index === 6 ? "📏" : "🎯"
+                  }
+                />
+              ))}
+            </div>
+
+            <div className="mt-8 p-6 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border-l-4 border-l-revit-orange">
+              <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                💡 Dicas para Memorizar Atalhos
+              </h3>
+              <ul className="space-y-2 text-slate-700">
+                <li>• <strong>Pratique diariamente:</strong> Use os atalhos em seus projetos para criar memória muscular</li>
+                <li>• <strong>Comece pelos mais usados:</strong> WA (Wall), MV (Move), CO (Copy), TR (Trim)</li>
+                <li>• <strong>Personalize se necessário:</strong> Keyboard Shortcuts (KS) permite customização</li>
+                <li>• <strong>Imprima esta tabela:</strong> Mantenha próxima ao computador durante o aprendizado</li>
+              </ul>
+            </div>
+
+            <div className="mt-6 text-center">
+              <Button size="lg" className="bg-revit-blue hover:bg-revit-blue-dark text-white">
+                <Download className="mr-2 w-5 h-5" />
+                Baixar Tabela de Atalhos (PDF)
+              </Button>
             </div>
           </CardContent>
         </Card>

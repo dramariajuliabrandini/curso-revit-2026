@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, User, Clock, Award } from 'lucide-react';
+import { BookOpen, User, Clock, Award, Keyboard } from 'lucide-react';
 import { courseInfo, sections } from '../data/mock';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
@@ -100,14 +100,14 @@ const Home = () => {
               O que você vai aprender
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="text-center p-6">
               <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center mx-auto mb-6">
                 <BookOpen className="w-10 h-10" />
               </div>
               <h3 className="text-2xl font-bold mb-4">Teoria Completa</h3>
               <p className="text-slate-200">
-                Aprenda todos os conceitos fundamentais sobre paredes no Revit com explicações detalhadas
+                Aprenda todos os conceitos fundamentais sobre paredes no Revit
               </p>
             </div>
             <div className="text-center p-6">
@@ -116,7 +116,7 @@ const Home = () => {
               </div>
               <h3 className="text-2xl font-bold mb-4">Prática Guiada</h3>
               <p className="text-slate-200">
-                Tutoriais passo a passo com imagens reais das configurações e parametrizações
+                Tutoriais passo a passo com imagens que você pode substituir
               </p>
             </div>
             <div className="text-center p-6">
@@ -125,10 +125,37 @@ const Home = () => {
               </div>
               <h3 className="text-2xl font-bold mb-4">Referência Técnica</h3>
               <p className="text-slate-200">
-                Tabelas completas com especificações técnicas das camadas e materiais
+                Tabelas completas com especificações técnicas das camadas
+              </p>
+            </div>
+            <div className="text-center p-6">
+              <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center mx-auto mb-6">
+                <Keyboard className="w-10 h-10" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4">Atalhos Completos</h3>
+              <p className="text-slate-200">
+                Todos os atalhos de teclado em português e inglês
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Quick Access to Shortcuts */}
+      <section id="shortcuts-section" className="py-12 px-4 bg-slate-100">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-3xl font-bold text-slate-800 mb-4">
+            Precisa de um Atalho Rápido?
+          </h2>
+          <p className="text-slate-600 mb-6">
+            Acesse a tabela completa de atalhos do Revit para paredes no último módulo
+          </p>
+          <Link to="/especificacoes#shortcuts">
+            <Button size="lg" className="bg-revit-blue hover:bg-revit-blue-dark text-white">
+              <Keyboard className="mr-2 w-5 h-5" />
+              Ver Todos os Atalhos
+            </Button>
+          </Link>
         </div>
       </section>
     </div>

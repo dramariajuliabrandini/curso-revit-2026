@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Keyboard } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
+import ImageUploader from '../components/ImageUploader';
+import { ShortcutBadge } from '../components/ShortcutCard';
 
 const Introducao = () => {
   const features = [
@@ -25,7 +27,7 @@ const Introducao = () => {
             <span className="text-sm font-semibold text-white">Módulo 01</span>
           </div>
           <h1 className="text-5xl font-bold text-slate-800 mb-6">
-            Introdução à Ferramenta Paredes
+            Introdução à Ferramenta Paredes / Introduction to Wall Tool
           </h1>
           <p className="text-xl text-slate-600 leading-relaxed">
             Bem-vindo ao módulo completo sobre a ferramenta Paredes no Revit 2026. 
@@ -35,12 +37,19 @@ const Introducao = () => {
         </div>
 
         {/* Image Section */}
-        <Card className="mb-12 overflow-hidden border-0 shadow-xl">
-          <img
-            src="https://images.pexels.com/photos/36444550/pexels-photo-36444550.png"
-            alt="Revit 3D Model"
-            className="w-full h-96 object-cover"
-          />
+        <Card className="mb-12 overflow-hidden border-0 shadow-xl relative">
+          <div className="h-96">
+            <ImageUploader
+              currentImage="https://images.pexels.com/photos/36444550/pexels-photo-36444550.png"
+              label="Revit 3D Model"
+              id="intro-3d-model"
+            />
+          </div>
+          <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm px-4 py-3 rounded-lg">
+            <p className="text-sm text-slate-700 text-center">
+              <strong>💡 Dica:</strong> Passe o mouse sobre a imagem e clique em "Substituir Print" para adicionar sua própria captura de tela do Revit
+            </p>
+          </div>
         </Card>
 
         {/* Overview */}
@@ -114,7 +123,7 @@ const Introducao = () => {
           <div className="grid md:grid-cols-2">
             <div className="p-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-4">
-                Aba Architecture
+                Aba Architecture / Architecture Tab
               </h2>
               <p className="text-slate-600 mb-6">
                 A aba Architecture é onde você encontrará a ferramenta Wall. 
@@ -123,23 +132,57 @@ const Introducao = () => {
               </p>
               <div className="space-y-3">
                 <div className="p-4 bg-slate-50 rounded-lg">
-                  <h3 className="font-semibold text-slate-800 mb-1">Build Panel</h3>
+                  <h3 className="font-semibold text-slate-800 mb-1">
+                    Build Panel / Painel de Construção
+                  </h3>
                   <p className="text-sm text-slate-600">Localização da ferramenta Wall</p>
                 </div>
                 <div className="p-4 bg-slate-50 rounded-lg">
-                  <h3 className="font-semibold text-slate-800 mb-1">Atalho</h3>
-                  <p className="text-sm text-slate-600">Tecla WA + Enter</p>
+                  <h3 className="font-semibold text-slate-800 mb-1">
+                    Atalho / Shortcut
+                  </h3>
+                  <code className="text-sm text-revit-blue font-bold">WA + Enter</code>
                 </div>
               </div>
             </div>
             <div className="relative h-64 md:h-auto">
-              <img
-                src="https://images.pexels.com/photos/3862379/pexels-photo-3862379.jpeg"
-                alt="Revit Interface"
-                className="absolute inset-0 w-full h-full object-cover"
+              <ImageUploader
+                currentImage="https://images.pexels.com/photos/3862379/pexels-photo-3862379.jpeg"
+                label="Revit Interface"
+                id="intro-interface"
               />
             </div>
           </div>
+        </Card>
+
+        {/* Quick Shortcuts */}
+        <Card className="mb-12 border-0 shadow-lg">
+          <CardContent className="p-8">
+            <div className="flex items-center gap-3 mb-6">
+              <Keyboard className="w-8 h-8 text-revit-blue" />
+              <h2 className="text-3xl font-bold text-slate-800">
+                Atalhos Essenciais / Essential Shortcuts
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              <ShortcutBadge 
+                shortcut="WA" 
+                bilingual={{ pt: "Criar Parede", en: "Create Wall" }}
+              />
+              <ShortcutBadge 
+                shortcut="Esc" 
+                bilingual={{ pt: "Cancelar", en: "Cancel" }}
+              />
+              <ShortcutBadge 
+                shortcut="PP" 
+                bilingual={{ pt: "Propriedades", en: "Properties" }}
+              />
+              <ShortcutBadge 
+                shortcut="Tab" 
+                bilingual={{ pt: "Alternar Referência", en: "Switch Reference" }}
+              />
+            </div>
+          </CardContent>
         </Card>
 
         {/* Navigation */}

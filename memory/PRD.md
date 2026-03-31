@@ -67,6 +67,13 @@ Criar uma plataforma de ensino didática e completa sobre a ferramenta paredes n
 
 ## What's Been Implemented (30/01/2026)
 
+### Atualização: Upload de Imagens e Atalhos (30/01/2026)
+- ✅ **ImageUploader Component** - Permite substituir imagens por prints reais do Revit
+- ✅ **Nomenclatura Bilíngue** - Todas as ferramentas em Português e Inglês lado a lado
+- ✅ **Atalhos em Todas as Páginas** - Teclas de atalho integradas em cada módulo
+- ✅ **Tabela Completa de Atalhos** - 8 categorias com 40+ atalhos específicos para paredes
+- ✅ **ShortcutCard Component** - Componente reutilizável para exibir atalhos
+
 ### Frontend Components
 - ✅ `/src/pages/Home.jsx` - Landing page com hero e grid de módulos
 - ✅ `/src/components/Layout.jsx` - Layout com header e sidebar navegável
@@ -76,10 +83,12 @@ Criar uma plataforma de ensino didática e completa sobre a ferramenta paredes n
 - ✅ `/src/pages/Camadas.jsx` - Módulo 04 com visualização de camadas
 - ✅ `/src/pages/Tipos.jsx` - Módulo 05 com comparativo
 - ✅ `/src/pages/Posicionamento.jsx` - Módulo 06
-- ✅ `/src/pages/Visualizacoes.jsx` - Módulo 07
-- ✅ `/src/pages/Especificacoes.jsx` - Módulo 08 com tabela completa
+- ✅ `/src/pages/Visualizacoes.jsx` - Módulo 07 com atalhos de navegação
+- ✅ `/src/pages/Especificacoes.jsx` - Módulo 08 com tabela completa de atalhos
+- ✅ `/src/components/ImageUploader.jsx` - Upload de imagens com preview
+- ✅ `/src/components/ShortcutCard.jsx` - Exibição de atalhos bilíngues
 
-### Data Layer
+### Funcionalidades Adicionadas
 - ✅ `/src/data/mock.js` - Todos os dados estruturados:
   - Informações do curso
   - 8 seções navegáveis
@@ -89,6 +98,8 @@ Criar uma plataforma de ensino didática e completa sobre a ferramenta paredes n
   - 4 modos de visualização
   - Guias passo a passo
   - Informações para salvar família
+  - 40+ atalhos organizados em 8 categorias
+  - Comandos Attach/Detach bilíngues
 
 ### Styling
 - ✅ Cores SENAI SP integradas no Tailwind
@@ -101,6 +112,8 @@ Criar uma plataforma de ensino didática e completa sobre a ferramenta paredes n
 ### Assets
 - ✅ 10 imagens ilustrativas selecionadas via vision_expert_agent
 - ✅ Imagens de arquitetura, interface Revit, blueprints e construção
+- ✅ Todas as imagens podem ser substituídas pelo usuário
+- ✅ Guia de instruções criado: `/app/memory/COMO_SUBSTITUIR_IMAGENS.md`
 
 ## Backlog Priorizado
 
@@ -108,9 +121,11 @@ Criar uma plataforma de ensino didática e completa sobre a ferramenta paredes n
 Frontend-only conforme solicitação do usuário
 
 ### P1 - Melhorias Futuras
-- [ ] Adicionar animações mais elaboradas nas transições
+- [ ] Exportar tabela de atalhos em PDF
+- [ ] Salvar imagens customizadas no servidor (requer backend)
+- [ ] Adicionar mais animações nas transições
 - [ ] Implementar modo escuro
-- [ ] Adicionar busca de conteúdo
+- [ ] Adicionar busca de conteúdo e atalhos
 - [ ] Sistema de favoritos (localStorage)
 - [ ] Progress tracker visual
 
@@ -122,14 +137,19 @@ Frontend-only conforme solicitação do usuário
 - [ ] Integração com backend para tracking de progresso
 
 ## Next Tasks
-1. ✅ Criar PRD.md com documentação completa
-2. Usuário testar a plataforma
-3. Feedback e ajustes conforme necessário
-4. Considerar extensão para outras aulas (Aula 04: Portas e Janelas)
+1. ✅ Implementar upload de imagens
+2. ✅ Adicionar atalhos em todas as páginas
+3. ✅ Criar tabela completa de atalhos
+4. ✅ Nomenclatura bilíngue (PT/EN)
+5. Usuário testar a plataforma com prints reais
+6. Feedback e ajustes conforme necessário
+7. Considerar extensão para outras aulas (Aula 04: Portas e Janelas)
 
 ## Technical Notes
-- Build produção: Compilado com sucesso (236.54 kB gzip)
+- Build produção: Compilado com sucesso (239.94 kB gzip)
 - Linting: Todos os arquivos passaram sem erros
-- Imagens: Otimizadas via Pexels e Unsplash
+- Imagens: Suporte a upload com localStorage
 - Navegação: React Router com 9 rotas
 - Responsividade: Mobile-first design com Tailwind
+- Atalhos: 40+ shortcuts organizados por categoria
+- Bilingual: PT/EN em todas as ferramentas e comandos

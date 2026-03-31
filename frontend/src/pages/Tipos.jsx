@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ArrowLeft, CheckCircle2, Keyboard } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { wallTypes } from '../data/mock';
+import ImageUploader from '../components/ImageUploader';
+import { ShortcutBadge } from '../components/ShortcutCard';
 
 const Tipos = () => {
   return (
@@ -14,7 +16,7 @@ const Tipos = () => {
             <span className="text-sm font-semibold text-white">Módulo 05</span>
           </div>
           <h1 className="text-5xl font-bold text-slate-800 mb-6">
-            Tipos de Parede
+            Tipos de Parede / Wall Types
           </h1>
           <p className="text-xl text-slate-600 leading-relaxed">
             Aprenda a criar paredes curvas, retas, inclinadas e elevadas no Revit 2026.
@@ -26,10 +28,10 @@ const Tipos = () => {
           {wallTypes.map((wallType, index) => (
             <Card key={wallType.id} className="border-0 shadow-lg overflow-hidden">
               <div className="relative h-64 overflow-hidden">
-                <img
-                  src={wallType.image}
-                  alt={wallType.type}
-                  className="w-full h-full object-cover"
+                <ImageUploader
+                  currentImage={wallType.image}
+                  label={wallType.type}
+                  id={`wall-type-${wallType.id}`}
                 />
                 <div className="absolute top-4 left-4 w-12 h-12 rounded-full bg-revit-orange flex items-center justify-center">
                   <span className="text-white font-bold text-lg">{index + 1}</span>
@@ -124,7 +126,89 @@ const Tipos = () => {
         <Card className="mb-12 border-0 shadow-lg">
           <CardContent className="p-8">
             <h2 className="text-3xl font-bold text-slate-800 mb-6">
-              Técnicas Avançadas
+              Técnicas Avançadas / Advanced Techniques
+            </h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="p-6 bg-gradient-to-br from-revit-blue to-revit-blue-dark text-white rounded-xl">
+                <h3 className="text-xl font-bold mb-4">🎯 Paredes em Eixos / Walls on Grids</h3>
+                <ul className="space-y-2 text-sm">
+                  <li>• Use grids como referência visual</li>
+                  <li>• Ative Snaps (SN) para precisão</li>
+                  <li>• Location Line = Wall Centerline para alinhar ao eixo</li>
+                  <li>• Use o comando Align (AL) para ajustes finos</li>
+                </ul>
+              </div>
+              
+              <div className="p-6 bg-gradient-to-br from-revit-orange to-orange-600 text-white rounded-xl">
+                <h3 className="text-xl font-bold mb-4">🔧 Modificações Rápidas / Quick Modifications</h3>
+                <ul className="space-y-2 text-sm">
+                  <li>• Split Element (SL) para dividir paredes</li>
+                  <li>• Trim/Extend (TR) para ajustar comprimento</li>
+                  <li>• Mirror (MI) para espelhar</li>
+                  <li>• Array (AR) para criar múltiplas cópias</li>
+                </ul>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Shortcuts for Wall Types */}
+        <Card className="mb-12 border-0 shadow-lg">
+          <CardContent className="p-8">
+            <div className="flex items-center gap-3 mb-6">
+              <Keyboard className="w-8 h-8 text-revit-blue" />
+              <h2 className="text-3xl font-bold text-slate-800">
+                Atalhos para Tipos de Parede / Shortcuts for Wall Types
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              <ShortcutBadge 
+                shortcut="WA" 
+                bilingual={{ pt: "Criar Parede", en: "Create Wall" }}
+              />
+              <ShortcutBadge 
+                shortcut="TR" 
+                bilingual={{ pt: "Aparar/Estender", en: "Trim/Extend" }}
+              />
+              <ShortcutBadge 
+                shortcut="SL" 
+                bilingual={{ pt: "Dividir Elemento", en: "Split Element" }}
+              />
+              <ShortcutBadge 
+                shortcut="AL" 
+                bilingual={{ pt: "Alinhar", en: "Align" }}
+              />
+              <ShortcutBadge 
+                shortcut="MI" 
+                bilingual={{ pt: "Espelhar", en: "Mirror" }}
+              />
+              <ShortcutBadge 
+                shortcut="AR" 
+                bilingual={{ pt: "Matriz", en: "Array" }}
+              />
+              <ShortcutBadge 
+                shortcut="EP" 
+                bilingual={{ pt: "Editar Perfil", en: "Edit Profile" }}
+              />
+              <ShortcutBadge 
+                shortcut="Alt + E" 
+                bilingual={{ pt: "Editar Tipo", en: "Edit Type" }}
+              />
+            </div>
+            <div className="mt-6 p-4 bg-amber-50 rounded-lg border-l-4 border-revit-orange">
+              <p className="text-sm text-slate-700">
+                <strong>💡 Dica Profissional:</strong> Para criar paredes curvas rapidamente, após iniciar o comando WA, 
+                procure por "Start-End-Radius Arc" na barra de opções (ou pressione R).
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Original Advanced Tips Section - keeping the table */}
+        <Card className="mb-12 border-0 shadow-lg">
+          <CardContent className="p-8">
+            <h2 className="text-3xl font-bold text-slate-800 mb-6">
+              Referência Rápida / Quick Reference
             </h2>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="p-6 bg-gradient-to-br from-revit-blue to-revit-blue-dark text-white rounded-xl">
@@ -148,7 +232,7 @@ const Tipos = () => {
               </div>
               
               <div className="p-6 bg-slate-100 rounded-xl">
-                <h3 className="text-xl font-bold mb-4 text-slate-800">⚡ Atalhos Importantes</h3>
+                <h3 className="text-xl font-bold mb-4 text-slate-800">⚡ Atalhos Importantes / Key Shortcuts</h3>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-slate-700">Criar Parede:</span>
@@ -170,7 +254,7 @@ const Tipos = () => {
               </div>
               
               <div className="p-6 bg-slate-100 rounded-xl">
-                <h3 className="text-xl font-bold mb-4 text-slate-800">📐 Precisão Dimensional</h3>
+                <h3 className="text-xl font-bold mb-4 text-slate-800">📐 Precisão Dimensional / Dimensional Accuracy</h3>
                 <ul className="space-y-2 text-sm text-slate-700">
                   <li>• Digite valores exatos durante o desenho</li>
                   <li>• Use Tab para alternar entre campos</li>

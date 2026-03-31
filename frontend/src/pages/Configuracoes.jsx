@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Keyboard } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { configurations } from '../data/mock';
+import { ShortcutBadge } from '../components/ShortcutCard';
 
 const Configuracoes = () => {
   return (
@@ -14,7 +15,7 @@ const Configuracoes = () => {
             <span className="text-sm font-semibold text-white">Módulo 03</span>
           </div>
           <h1 className="text-5xl font-bold text-slate-800 mb-6">
-            Configurações de Parede
+            Configurações de Parede / Wall Settings
           </h1>
           <p className="text-xl text-slate-600 leading-relaxed">
             Domine todos os parâmetros, propriedades e configurações avançadas de paredes no Revit 2026.
@@ -118,7 +119,7 @@ const Configuracoes = () => {
         <Card className="mb-12 border-0 shadow-lg bg-gradient-to-br from-amber-50 to-orange-50 border-l-4 border-l-revit-orange">
           <CardContent className="p-8">
             <h3 className="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
-              💡 Dicas Profissionais
+              💡 Dicas Profissionais / Professional Tips
             </h3>
             <ul className="space-y-3 text-slate-700">
               <li className="flex gap-3">
@@ -138,6 +139,36 @@ const Configuracoes = () => {
                 <span>Propriedades de Instância afetam apenas a parede selecionada, Propriedades de Tipo afetam todas as paredes daquele tipo</span>
               </li>
             </ul>
+          </CardContent>
+        </Card>
+
+        {/* Shortcuts Section */}
+        <Card className="mb-12 border-0 shadow-lg">
+          <CardContent className="p-8">
+            <div className="flex items-center gap-3 mb-6">
+              <Keyboard className="w-8 h-8 text-revit-blue" />
+              <h2 className="text-3xl font-bold text-slate-800">
+                Atalhos de Configuração / Configuration Shortcuts
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              <ShortcutBadge 
+                shortcut="Alt + E" 
+                bilingual={{ pt: "Editar Tipo", en: "Edit Type" }}
+              />
+              <ShortcutBadge 
+                shortcut="PP" 
+                bilingual={{ pt: "Propriedades", en: "Properties" }}
+              />
+              <ShortcutBadge 
+                shortcut="EJ" 
+                bilingual={{ pt: "Editar Junção", en: "Edit Join" }}
+              />
+              <ShortcutBadge 
+                shortcut="EP" 
+                bilingual={{ pt: "Editar Perfil", en: "Edit Profile" }}
+              />
+            </div>
           </CardContent>
         </Card>
 

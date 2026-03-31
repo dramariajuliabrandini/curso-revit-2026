@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowLeft, Eye, Box, Layers as LayersIcon, Grid2x2 } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Eye, Box, Layers as LayersIcon, Grid2x2, Keyboard } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { visualizationModes } from '../data/mock';
+import ImageUploader from '../components/ImageUploader';
+import { ShortcutBadge } from '../components/ShortcutCard';
 
 const Visualizacoes = () => {
   const icons = [Grid2x2, Box, LayersIcon, Eye];
@@ -16,7 +18,7 @@ const Visualizacoes = () => {
             <span className="text-sm font-semibold text-white">Módulo 07</span>
           </div>
           <h1 className="text-5xl font-bold text-slate-800 mb-6">
-            Visualizações no Revit
+            Visualizações no Revit / Revit Visualizations
           </h1>
           <p className="text-xl text-slate-600 leading-relaxed">
             Aprenda a visualizar paredes em planta baixa, 3D, elevações e cortes.
@@ -25,19 +27,23 @@ const Visualizacoes = () => {
 
         {/* Hero Grid */}
         <div className="grid md:grid-cols-2 gap-6 mb-12">
-          <Card className="overflow-hidden border-0 shadow-xl">
-            <img
-              src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc"
-              alt="Visualization"
-              className="w-full h-64 object-cover"
-            />
+          <Card className="overflow-hidden border-0 shadow-xl relative">
+            <div className="h-64">
+              <ImageUploader
+                currentImage="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc"
+                label="Visualization"
+                id="viz-1"
+              />
+            </div>
           </Card>
-          <Card className="overflow-hidden border-0 shadow-xl">
-            <img
-              src="https://images.pexels.com/photos/13727724/pexels-photo-13727724.png"
-              alt="3D View"
-              className="w-full h-64 object-cover"
-            />
+          <Card className="overflow-hidden border-0 shadow-xl relative">
+            <div className="h-64">
+              <ImageUploader
+                currentImage="https://images.pexels.com/photos/13727724/pexels-photo-13727724.png"
+                label="3D View"
+                id="viz-2"
+              />
+            </div>
           </Card>
         </div>
 
@@ -241,33 +247,33 @@ const Visualizacoes = () => {
         <Card className="mb-12 border-0 shadow-lg bg-gradient-to-br from-amber-50 to-orange-50 border-l-4 border-l-revit-orange">
           <CardContent className="p-8">
             <h3 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
-              ⚡ Atalhos de Navegação Rápida
+              ⚡ Atalhos de Navegação Rápida / Quick Navigation Shortcuts
             </h3>
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="flex justify-between items-center p-3 bg-white rounded-lg">
-                <span className="text-slate-700">Zoom Extents:</span>
-                <code className="px-3 py-1 bg-slate-100 rounded text-revit-blue font-bold">ZE ou ZA</code>
-              </div>
-              <div className="flex justify-between items-center p-3 bg-white rounded-lg">
-                <span className="text-slate-700">Zoom Window:</span>
-                <code className="px-3 py-1 bg-slate-100 rounded text-revit-blue font-bold">ZR</code>
-              </div>
-              <div className="flex justify-between items-center p-3 bg-white rounded-lg">
-                <span className="text-slate-700">Pan:</span>
-                <code className="px-3 py-1 bg-slate-100 rounded text-revit-blue font-bold">Shift + Roda</code>
-              </div>
-              <div className="flex justify-between items-center p-3 bg-white rounded-lg">
-                <span className="text-slate-700">Orbit (3D):</span>
-                <code className="px-3 py-1 bg-slate-100 rounded text-revit-blue font-bold">Shift + Roda</code>
-              </div>
-              <div className="flex justify-between items-center p-3 bg-white rounded-lg">
-                <span className="text-slate-700">Thin Lines:</span>
-                <code className="px-3 py-1 bg-slate-100 rounded text-revit-blue font-bold">TL</code>
-              </div>
-              <div className="flex justify-between items-center p-3 bg-white rounded-lg">
-                <span className="text-slate-700">Hide Element:</span>
-                <code className="px-3 py-1 bg-slate-100 rounded text-revit-blue font-bold">HH</code>
-              </div>
+              <ShortcutBadge 
+                shortcut="ZE / ZA" 
+                bilingual={{ pt: "Zoom Extender", en: "Zoom Extents" }}
+              />
+              <ShortcutBadge 
+                shortcut="ZR" 
+                bilingual={{ pt: "Zoom Janela", en: "Zoom Window" }}
+              />
+              <ShortcutBadge 
+                shortcut="Shift + Roda" 
+                bilingual={{ pt: "Pan / Órbita", en: "Pan / Orbit" }}
+              />
+              <ShortcutBadge 
+                shortcut="TL" 
+                bilingual={{ pt: "Linhas Finas", en: "Thin Lines" }}
+              />
+              <ShortcutBadge 
+                shortcut="HH" 
+                bilingual={{ pt: "Ocultar Elemento", en: "Hide Element" }}
+              />
+              <ShortcutBadge 
+                shortcut="VG / VV" 
+                bilingual={{ pt: "Visibilidade/Gráficos", en: "Visibility/Graphics" }}
+              />
             </div>
           </CardContent>
         </Card>
