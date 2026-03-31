@@ -13,7 +13,7 @@ const Home = () => {
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: 'url(https://images.pexels.com/photos/3862379/pexels-photo-3862379.jpeg)',
+            backgroundImage: 'url(/assets/images/revit-interface-1.jpg)',
             filter: 'brightness(0.4)'
           }}
         />

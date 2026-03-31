@@ -40,7 +40,7 @@ const Introducao = () => {
         <Card className="mb-12 overflow-hidden border-0 shadow-xl relative">
           <div className="h-96">
             <ImageUploader
-              currentImage="https://images.pexels.com/photos/36444550/pexels-photo-36444550.png"
+              currentImage="/assets/images/3d-model-1.jpg"
               label="Revit 3D Model"
               id="intro-3d-model"
             />
@@ -147,7 +147,7 @@ const Introducao = () => {
             </div>
             <div className="relative h-64 md:h-auto">
               <ImageUploader
-                currentImage="https://images.pexels.com/photos/3862379/pexels-photo-3862379.jpeg"
+                currentImage="/assets/images/revit-interface-1.jpg"
                 label="Revit Interface"
                 id="intro-interface"
               />

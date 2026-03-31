@@ -25,7 +25,7 @@ const Posicionamento = () => {
         {/* Hero Image */}
         <Card className="mb-12 overflow-hidden border-0 shadow-xl relative">
           <ImageUploader
-            currentImage="https://images.unsplash.com/photo-1742415106160-594d07f6cc23"
+            currentImage="/assets/images/blueprint-1.jpg"
             label="Architectural Blueprint"
             id="blueprint-image"
           />

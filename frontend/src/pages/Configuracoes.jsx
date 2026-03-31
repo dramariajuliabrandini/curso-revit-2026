@@ -24,10 +24,10 @@ const Configuracoes = () => {
 
         {/* Hero Image */}
         <Card className="mb-12 overflow-hidden border-0 shadow-xl">
-          <img
-            src="https://images.pexels.com/photos/3913017/pexels-photo-3913017.jpeg"
-            alt="Revit Configuration"
-            className="w-full h-80 object-cover"
+          <ImageUploader
+            currentImage="/assets/images/revit-config-1.jpg"
+            label="Revit Configuration"
+            id="config-hero"
           />
         </Card>
 

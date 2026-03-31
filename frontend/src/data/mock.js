@@ -144,7 +144,7 @@ export const wallTypes = [
       "Clique no ponto inicial e final",
       "Pressione ESC para finalizar"
     ],
-    image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5"
+    image: "/assets/images/straight-wall-1.jpg"
   },
   {
     id: 2,
@@ -156,7 +156,7 @@ export const wallTypes = [
       "Defina o ponto inicial, final e o raio da curva",
       "Ajuste conforme necessário"
     ],
-    image: "https://images.unsplash.com/photo-1721244653757-b76cc4679dfb"
+    image: "/assets/images/curved-wall-1.jpg"
   },
   {
     id: 3,
@@ -168,7 +168,7 @@ export const wallTypes = [
       "Na paleta Properties, encontre 'Cross-Section'",
       "Ajuste o ângulo de inclinação desejado"
     ],
-    image: "https://images.pexels.com/photos/4458205/pexels-photo-4458205.jpeg"
+    image: "/assets/images/inclined-wall-1.jpg"
   },
   {
     id: 4,
@@ -180,7 +180,7 @@ export const wallTypes = [
       "Defina a altura inicial da parede",
       "Ajuste 'Top Offset' se necessário"
     ],
-    image: "https://images.unsplash.com/photo-1742415106160-594d07f6cc23"
+    image: "/assets/images/blueprint-1.jpg"
   }
 ];
 
@@ -260,25 +260,25 @@ export const stepByStepGuides = [
         number: 1,
         title: "Acesse a Aba Architecture",
         description: "Na ribbon superior, clique na aba 'Architecture'",
-        image: "https://images.pexels.com/photos/3862379/pexels-photo-3862379.jpeg"
+        image: "/assets/images/revit-interface-1.jpg"
       },
       {
         number: 2,
         title: "Selecione Wall",
         description: "No painel Build, clique no botão 'Wall'",
-        image: "https://images.pexels.com/photos/3913017/pexels-photo-3913017.jpeg"
+        image: "/assets/images/revit-config-1.jpg"
       },
       {
         number: 3,
         title: "Escolha o Tipo",
         description: "No Type Selector, escolha o tipo de parede apropriado",
-        image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc"
+        image: "/assets/images/visualization-1.jpg"
       },
       {
         number: 4,
         title: "Desenhe a Parede",
         description: "Clique para definir o início e fim da parede",
-        image: "https://images.pexels.com/photos/13727724/pexels-photo-13727724.png"
+        image: "/assets/images/3d-view-1.jpg"
       }
     ]
   },
@@ -290,25 +290,25 @@ export const stepByStepGuides = [
         number: 1,
         title: "Selecione a Parede",
         description: "Clique na parede que deseja editar",
-        image: "https://images.pexels.com/photos/36444550/pexels-photo-36444550.png"
+        image: "/assets/images/3d-model-1.jpg"
       },
       {
         number: 2,
         title: "Acesse Properties",
         description: "Clique em 'Edit Type' na paleta Properties",
-        image: "https://images.unsplash.com/photo-1742415106160-594d07f6cc23"
+        image: "/assets/images/blueprint-1.jpg"
       },
       {
         number: 3,
         title: "Editar Estrutura",
         description: "Clique no botão 'Edit' ao lado de Structure",
-        image: "https://images.unsplash.com/photo-1721244653757-b76cc4679dfb"
+        image: "/assets/images/curved-wall-1.jpg"
       },
       {
         number: 4,
         title: "Configurar Camadas",
         description: "Adicione, remova ou modifique as camadas conforme necessário",
-        image: "https://images.unsplash.com/photo-1587582423116-ec07293f0395"
+        image: "/assets/images/wall-details-1.jpg"
       }
     ]
   }

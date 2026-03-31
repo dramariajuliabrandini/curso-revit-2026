@@ -30,7 +30,7 @@ const Visualizacoes = () => {
           <Card className="overflow-hidden border-0 shadow-xl relative">
             <div className="h-64">
               <ImageUploader
-                currentImage="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc"
+                currentImage="/assets/images/visualization-1.jpg"
                 label="Visualization"
                 id="viz-1"
               />
@@ -39,7 +39,7 @@ const Visualizacoes = () => {
           <Card className="overflow-hidden border-0 shadow-xl relative">
             <div className="h-64">
               <ImageUploader
-                currentImage="https://images.pexels.com/photos/13727724/pexels-photo-13727724.png"
+                currentImage="/assets/images/3d-view-1.jpg"
                 label="3D View"
                 id="viz-2"
               />
